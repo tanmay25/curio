@@ -61,7 +61,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import com.curio.app.util.CameraFileProvider
+import androidx.core.content.FileProvider
 import java.io.File
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -485,7 +485,7 @@ fun ChatScreen(
 private fun createPhotoUri(context: Context): Uri {
     val dir = File(context.cacheDir, "curio_photos").also { it.mkdirs() }
     val file = File.createTempFile("photo_", ".jpg", dir)
-    return CameraFileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+    return FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
 }
 
 private fun subjectEmoji(subject: Subject): String = when (subject) {
