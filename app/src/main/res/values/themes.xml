@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base application theme — Compose handles most styling,
+         this is used for the splash/transition window background. -->
+    <style name="Theme.Curio" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/curio_blue_99</item>
+        <item name="android:statusBarColor">@color/curio_blue_95</item>
+        <item name="android:navigationBarColor">@color/curio_blue_99</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

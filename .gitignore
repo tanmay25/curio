@@ -1,0 +1,54 @@
+# Android build outputs
+build/
+app/build/
+**/build/
+
+# Gradle cache and wrapper (keep gradle/wrapper/gradle-wrapper.properties)
+.gradle/
+gradle/wrapper/gradle-wrapper.jar
+
+# Local machine config — contains your SDK path, NEVER commit this
+local.properties
+
+# Keystore / signing secrets — if you ever add one, keep it out
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+release.properties
+
+# Secret / API key files — keep any secrets file out
+secrets.properties
+secrets.defaults.properties
+api_keys.properties
+
+# IDE — IntelliJ / Android Studio
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/gradle.xml
+.idea/assetWizardSettings.xml
+.idea/dictionaries/
+.idea/shelf/
+.idea/dynamic.classpath
+.idea/uiDesigner.xml
+.idea/jarRepositories.xml
+.idea/misc.xml
+.idea/modules.xml
+*.iml
+.idea/.name
+
+# Captures (profiler, layout inspector)
+captures/
+
+# External native build
+.externalNativeBuild/
+.cxx/
+
+# Generated files
+app/schemas/
+app/src/main/assets/databases/
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- White star / sparkle — playful symbol for a kids learning app -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,28 L57.5,46.5 L76,43 L62.5,56 L76,69 L57.5,65.5 L54,84 L50.5,65.5 L32,69 L45.5,56 L32,43 L50.5,46.5 Z"/>
+</vector>

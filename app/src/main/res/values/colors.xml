@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Curio Brand Colors — soft, kid-friendly palette -->
+
+    <!-- Primary: Sky Blue -->
+    <color name="curio_blue_10">#001F2A</color>
+    <color name="curio_blue_20">#003547</color>
+    <color name="curio_blue_30">#004D66</color>
+    <color name="curio_blue_40">#006785</color>
+    <color name="curio_blue_50">#0082A7</color>
+    <color name="curio_blue_60">#009DC9</color>
+    <color name="curio_blue_70">#4CB8E0</color>
+    <color name="curio_blue_80">#8AD3F2</color>
+    <color name="curio_blue_90">#C4EAFF</color>
+    <color name="curio_blue_95">#E1F5FF</color>
+    <color name="curio_blue_99">#F6FCFF</color>
+
+    <!-- Secondary: Warm Yellow -->
+    <color name="curio_yellow_10">#241A00</color>
+    <color name="curio_yellow_20">#3D2E00</color>
+    <color name="curio_yellow_30">#594400</color>
+    <color name="curio_yellow_40">#775B00</color>
+    <color name="curio_yellow_50">#977300</color>
+    <color name="curio_yellow_60">#B88D00</color>
+    <color name="curio_yellow_70">#DAA900</color>
+    <color name="curio_yellow_80">#FFC82A</color>
+    <color name="curio_yellow_90">#FFE083</color>
+    <color name="curio_yellow_95">#FFF0C0</color>
+    <color name="curio_yellow_99">#FFFBF0</color>
+
+    <!-- Tertiary: Soft Green -->
+    <color name="curio_green_10">#002109</color>
+    <color name="curio_green_20">#003914</color>
+    <color name="curio_green_30">#005320</color>
+    <color name="curio_green_40">#006E2D</color>
+    <color name="curio_green_50">#008A3A</color>
+    <color name="curio_green_60">#00A748</color>
+    <color name="curio_green_70">#34C367</color>
+    <color name="curio_green_80">#5FE083</color>
+    <color name="curio_green_90">#A8F5B6</color>
+    <color name="curio_green_95">#D3FCDB</color>
+    <color name="curio_green_99">#F2FFF5</color>
+
+    <!-- Error: Soft Coral (not harsh red) -->
+    <color name="curio_error_10">#410002</color>
+    <color name="curio_error_20">#690005</color>
+    <color name="curio_error_30">#93000A</color>
+    <color name="curio_error_40">#BA1A1A</color>
+    <color name="curio_error_80">#FFB4AB</color>
+    <color name="curio_error_90">#FFDAD6</color>
+    <color name="curio_error_99">#FFFBFF</color>
+
+    <!-- Neutral -->
+    <color name="curio_neutral_10">#191C1D</color>
+    <color name="curio_neutral_20">#2D3132</color>
+    <color name="curio_neutral_90">#DDE4E5</color>
+    <color name="curio_neutral_95">#EBF2F3</color>
+    <color name="curio_neutral_99">#F5FAFB</color>
+
+    <!-- Chat bubble colors -->
+    <color name="bubble_child">#E1F5FF</color>
+    <color name="bubble_curio">#FFFBF0</color>
+    <color name="bubble_child_text">#003547</color>
+    <color name="bubble_curio_text">#241A00</color>
+
+    <!-- Reward colors -->
+    <color name="star_gold">#FFD700</color>
+    <color name="star_empty">#DDE4E5</color>
+    <color name="badge_gold">#FFC82A</color>
+    <color name="badge_silver">#B0BEC5</color>
+    <color name="badge_bronze">#CD8B4A</color>
+
+    <!-- White and Black -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>

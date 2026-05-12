@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App -->
+    <string name="app_name">Curio</string>
+    <string name="mascot_name">Curio</string>
+
+    <!-- Home Screen -->
+    <string name="home_greeting">Hi there! I\'m Curio!</string>
+    <string name="home_subtitle">Let\'s learn something amazing today!</string>
+    <string name="home_tap_to_ask">Tap the mic and ask me anything!</string>
+    <string name="home_type_instead">Type instead</string>
+    <string name="home_listening">I\'m listening…</string>
+    <string name="home_thinking">Let me think…</string>
+    <string name="home_speaking">Curio is speaking…</string>
+    <string name="home_stars_label">Stars earned</string>
+    <string name="home_streak_label">Day streak</string>
+
+    <!-- Voice & Input -->
+    <string name="mic_button_description">Tap to speak your question</string>
+    <string name="type_button_description">Tap to type your question</string>
+    <string name="send_button_description">Send your question</string>
+    <string name="stop_listening_description">Stop listening</string>
+    <string name="text_input_hint">Type your question here…</string>
+
+    <!-- Chat Screen -->
+    <string name="chat_title">Curio Helps You Learn</string>
+    <string name="chat_new_question">New Question</string>
+    <string name="chat_back">Back</string>
+    <string name="chat_you_label">You</string>
+    <string name="chat_curio_label">Curio</string>
+
+    <!-- Error & Status Messages -->
+    <string name="error_no_internet">I need internet to think! Please ask a grown-up to check the connection.</string>
+    <string name="error_something_wrong">Oops! Let me try again in a moment.</string>
+    <string name="error_mic_permission">I need to hear you! Please allow microphone access.</string>
+    <string name="error_speech_not_available">Voice isn\'t working right now. Try typing instead!</string>
+    <string name="error_api_not_configured">Please ask a grown-up to set up Curio in the settings.</string>
+    <string name="error_content_blocked">Let\'s use kind words. Now, what\'s your question about?</string>
+    <string name="error_off_topic">That\'s a question for a grown-up. Let\'s get back to learning! What subject are we working on?</string>
+
+    <!-- Encouragement phrases -->
+    <string name="encourage_great_question">Great question!</string>
+    <string name="encourage_thinking_well">You\'re thinking really well!</string>
+    <string name="encourage_good_try">Good try! Let\'s look at it differently.</string>
+    <string name="encourage_almost_there">You\'re so close!</string>
+    <string name="encourage_lets_try">Let\'s try one more time together!</string>
+    <string name="encourage_well_done">Well done! You figured it out!</string>
+
+    <!-- Rewards -->
+    <string name="reward_new_star">You earned a star!</string>
+    <string name="reward_streak">%d day streak! Amazing!</string>
+    <string name="reward_badge_earned">You earned the \'%s\' badge!</string>
+
+    <!-- Admin Panel -->
+    <string name="admin_title">Parent &amp; Teacher Settings</string>
+    <string name="admin_pin_hint">Enter 6-digit PIN</string>
+    <string name="admin_pin_wrong">Wrong PIN. Please try again.</string>
+    <string name="admin_pin_label">Admin PIN</string>
+    <string name="admin_login_title">Admin Access</string>
+    <string name="admin_login_subtitle">Enter your PIN to access settings</string>
+    <string name="admin_login_button">Enter</string>
+
+    <!-- Admin Dashboard -->
+    <string name="admin_section_llm">AI Provider</string>
+    <string name="admin_section_voice">Voice Settings</string>
+    <string name="admin_section_safety">Safety &amp; Content</string>
+    <string name="admin_section_usage">Usage Controls</string>
+    <string name="admin_section_logs">Conversation Log</string>
+    <string name="admin_section_about">About &amp; Reset</string>
+
+    <!-- LLM Config -->
+    <string name="admin_provider_label">AI Provider</string>
+    <string name="admin_api_key_label">API Key</string>
+    <string name="admin_api_key_hint">Enter your API key</string>
+    <string name="admin_model_label">Model Name</string>
+    <string name="admin_model_hint">e.g. claude-sonnet-4-6</string>
+    <string name="admin_base_url_label">Base URL (optional)</string>
+    <string name="admin_base_url_hint">https://api.example.com/v1</string>
+    <string name="admin_temperature_label">Temperature: %s</string>
+    <string name="admin_max_tokens_label">Max Tokens: %d</string>
+    <string name="admin_system_prompt_label">System Prompt</string>
+    <string name="admin_system_prompt_hint">The instructions for Curio…</string>
+    <string name="admin_reset_prompt">Reset to Default</string>
+    <string name="admin_save">Save Settings</string>
+    <string name="admin_saved">Settings saved!</string>
+    <string name="admin_test_connection">Test Connection</string>
+    <string name="admin_connection_ok">Connection successful!</string>
+    <string name="admin_connection_fail">Connection failed: %s</string>
+
+    <!-- Provider names -->
+    <string name="provider_anthropic">Anthropic (Claude)</string>
+    <string name="provider_openai">OpenAI (GPT)</string>
+    <string name="provider_gemini">Google Gemini</string>
+    <string name="provider_ollama">Ollama / Custom</string>
+
+    <!-- Age Groups -->
+    <string name="age_group_young">Ages 6–8</string>
+    <string name="age_group_middle">Ages 9–11</string>
+    <string name="age_group_older">Ages 12–14</string>
+    <string name="admin_age_group_label">Age Group</string>
+
+    <!-- Safety Config -->
+    <string name="admin_banned_words_label">Banned Words</string>
+    <string name="admin_banned_words_hint">Comma-separated list</string>
+    <string name="admin_subjects_label">Enabled Subjects</string>
+
+    <!-- Subject names -->
+    <string name="subject_english">English</string>
+    <string name="subject_math">Mathematics</string>
+    <string name="subject_science">Science</string>
+    <string name="subject_social_studies">Social Studies</string>
+    <string name="subject_gk">General Knowledge</string>
+    <string name="subject_statistics">Statistics</string>
+    <string name="subject_stories">Stories</string>
+    <string name="subject_other">Other</string>
+
+    <!-- Subject Selection Screen -->
+    <string name="subject_selection_title">What are we learning today?</string>
+    <string name="subject_selection_subtitle">Pick a subject to get started!</string>
+    <string name="subject_any">Any Subject</string>
+
+    <!-- Usage Controls -->
+    <string name="admin_daily_limit_label">Daily Time Limit: %d minutes</string>
+    <string name="admin_daily_limit_off">No daily limit</string>
+    <string name="usage_limit_warning">You\'ve used Curio for a while today. Time to take a short break!</string>
+    <string name="usage_limit_reached">Daily learning time is done! Come back tomorrow. Great work today!</string>
+
+    <!-- Voice Settings -->
+    <string name="admin_tts_speed_label">Speaking Speed: %s</string>
+    <string name="admin_tts_pitch_label">Voice Pitch: %s</string>
+    <string name="admin_tts_language_label">Language</string>
+
+    <!-- Conversation Log -->
+    <string name="log_title">Conversation History</string>
+    <string name="log_empty">No conversations yet.</string>
+    <string name="log_clear">Clear History</string>
+    <string name="log_clear_confirm">Clear all conversation history?</string>
+    <string name="log_showing_last">Showing last 50 conversations</string>
+
+    <!-- Admin PIN Change -->
+    <string name="admin_change_pin">Change Admin PIN</string>
+    <string name="admin_current_pin">Current PIN</string>
+    <string name="admin_new_pin">New PIN (6 digits)</string>
+    <string name="admin_confirm_pin">Confirm New PIN</string>
+    <string name="admin_pin_mismatch">PINs do not match.</string>
+    <string name="admin_pin_changed">PIN updated successfully.</string>
+    <string name="admin_pin_too_short">PIN must be 6 digits.</string>
+
+    <!-- Factory Reset -->
+    <string name="admin_factory_reset">Factory Reset</string>
+    <string name="admin_factory_reset_confirm">This will erase all settings, conversations, and rewards. Are you sure?</string>
+    <string name="admin_factory_reset_done">App has been reset to factory settings.</string>
+
+    <!-- Permissions -->
+    <string name="permission_mic_title">Microphone Access</string>
+    <string name="permission_mic_rationale">Curio needs your microphone so you can ask questions by speaking. Your voice is never stored or shared.</string>
+    <string name="permission_mic_denied">You can still type your questions using the keyboard button.</string>
+    <string name="permission_settings_button">Open Settings</string>
+
+    <!-- Offline -->
+    <string name="offline_title">No Internet</string>
+    <string name="offline_message">I need internet to help you right now. Please ask a grown-up to check the connection!</string>
+    <string name="offline_retry">Try Again</string>
+
+    <!-- Accessibility -->
+    <string name="a11y_mascot_idle">Curio the owl is waiting for your question</string>
+    <string name="a11y_mascot_listening">Curio is listening to your question</string>
+    <string name="a11y_mascot_thinking">Curio is thinking</string>
+    <string name="a11y_mascot_speaking">Curio is speaking</string>
+    <string name="a11y_star_count">You have %d stars</string>
+    <string name="a11y_streak_count">%d day learning streak</string>
+    <string name="a11y_message_from_you">Your message: %s</string>
+    <string name="a11y_message_from_curio">Curio says: %s</string>
+
+    <!-- Dialogs -->
+    <string name="dialog_ok">OK</string>
+    <string name="dialog_cancel">Cancel</string>
+    <string name="dialog_yes">Yes</string>
+    <string name="dialog_no">No</string>
+    <string name="dialog_confirm">Confirm</string>
+
+    <!-- Did You Know -->
+    <string name="did_you_know_prefix">Did you know?</string>
+
+    <!-- Chat Mode Toggle -->
+    <string name="mode_homework">📚 Homework Help</string>
+    <string name="mode_ask">💡 Ask Anything</string>
+
+    <!-- Photo Input -->
+    <string name="photo_button_description">Add a photo of your question</string>
+    <string name="photo_sheet_title">Add a photo</string>
+    <string name="photo_take">Take Photo</string>
+    <string name="photo_gallery">Choose from Gallery</string>
+    <string name="photo_processing">Reading your photo…</string>
+    <string name="photo_error">Hmm, I couldn\'t read that. Try typing your question!</string>
+
+    <!-- Quiz Mode -->
+    <string name="quiz_offer_title">🧠 Want to test yourself?</string>
+    <string name="quiz_offer_subtitle">I\'ll ask you 3 quick questions about what we just covered!</string>
+    <string name="quiz_offer_yes">Yes, let\'s go!</string>
+    <string name="quiz_offer_no">Not now</string>
+    <string name="quiz_generating">Making your quiz…</string>
+    <string name="quiz_question_counter">Question %1$d of %2$d</string>
+    <string name="quiz_close">Close quiz</string>
+    <string name="quiz_correct">✅ Correct! Great job!</string>
+    <string name="quiz_wrong">Not quite — the right answer is highlighted in green.</string>
+    <string name="quiz_next">Next Question</string>
+    <string name="quiz_finish">See My Score</string>
+    <string name="quiz_results_title">Quiz Complete! 🎉</string>
+    <string name="quiz_results_score">%1$d / %2$d</string>
+    <string name="quiz_results_perfect">Perfect score! You\'re amazing! ⭐</string>
+    <string name="quiz_results_good">Great effort! Keep it up! 👏</string>
+    <string name="quiz_results_keep_trying">Nice try! Let\'s keep learning together!</string>
+    <string name="quiz_results_stars">+%d bonus stars earned!</string>
+    <string name="quiz_results_done">Back to Chat</string>
+</resources>

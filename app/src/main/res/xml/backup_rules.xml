@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Never back up API keys or sensitive settings -->
+    <exclude domain="sharedpref" path="curio_encrypted_prefs.xml" />
+    <exclude domain="database" path="curio_database" />
+</full-backup-content>
