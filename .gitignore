@@ -36,6 +36,7 @@ api_keys.properties
 .idea/modules.xml
 *.iml
 .idea/.name
+.idea/vcs.xml
 
 # Captures (profiler, layout inspector)
 captures/
@@ -52,3 +53,18 @@ app/src/main/assets/databases/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Kotlin
+*.hprof
+
+# Android Profiler / debug
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Logs
+*.log
+
+# Bundle outputs
+release/
