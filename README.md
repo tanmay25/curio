@@ -1,126 +1,472 @@
 # Curio — Kids' Educational Voice Assistant
 
-A voice-based Android app that guides children (ages 6–14) through learning using the Socratic method. Curio never gives answers directly — it asks questions and hints to help kids discover solutions themselves.
+> A voice-first Android app that guides children (ages 6–14) through learning using the Socratic method.
+> Curio never gives answers directly — it asks questions and hints to help kids discover solutions themselves.
 
 ---
 
-## Quick Start
+## Table of Contents
+
+1. [Introduction](#1-introduction)
+2. [Features](#2-features)
+3. [Architecture](#3-architecture)
+4. [Implementation Details](#4-implementation-details)
+5. [User Manual](#5-user-manual)
+6. [Developer Guide](#6-developer-guide)
+7. [Installation](#7-installation)
+8. [Quick Start](#8-quick-start)
+9. [Contact](#9-contact)
+
+---
+
+## 1. Introduction
+
+**Curio** is a privacy-first, AI-powered educational companion designed for children in grades 1–8 (ages 6–14). Instead of handing out answers, Curio acts as a patient Socratic tutor: it asks guiding questions, offers gentle hints, and celebrates every attempt — right or wrong — until the child reaches the answer on their own.
+
+The app is built entirely with modern Android tooling (Jetpack Compose, Hilt, Room, Kotlin Coroutines) and supports four LLM backends out of the box: Anthropic Claude, OpenAI GPT, Google Gemini, and Ollama (for on-device/local models). All API keys and settings are stored in Android's hardware-backed EncryptedSharedPreferences — they are never logged or transmitted anywhere other than the chosen AI provider.
+
+Curio is designed with two audiences in mind:
+- **Children** — a friendly, distraction-free voice interface with an animated owl mascot named Curio.
+- **Parents / Teachers** — a hidden admin panel for configuring the AI provider, parental controls, and usage limits.
+
+---
+
+## 2. Features
+
+### 2.1 Socratic Learning Mode
+The default mode. Curio never gives the final answer. It breaks every problem into small steps and asks one guiding question at a time, nudging the child toward discovery. If a child says "I don't know" three times in a row on the same step, Curio gently demonstrates that step without spoiling the final answer.
+
+### 2.2 Direct Answer Mode
+A toggle available in the chat screen. When enabled, Curio gives a clear, concise factual answer followed by one follow-up question to reinforce understanding. Useful when a child needs a quick fact rather than a full guided session.
+
+### 2.3 Voice Input and Text-to-Speech Output
+Children speak their questions using the device microphone (Android `SpeechRecognizer`). Curio's replies are read aloud using Android's built-in Text-to-Speech engine. Speed, pitch, and language are configurable by parents through the admin panel. A keyboard fallback icon is always available for quiet environments.
+
+### 2.4 Photo-to-Question (OCR)
+Children can photograph a page from a textbook or a homework sheet. ML Kit's on-device text recognition extracts the text and sends it to Curio automatically — no manual typing required. Works entirely offline; no image is ever uploaded.
+
+### 2.5 Multi-Provider AI Support
+Curio connects to any of four LLM backends through a common `LlmProvider` interface:
+
+| Provider | Default Model | Notes |
+|---|---|---|
+| Anthropic (Claude) | `claude-sonnet-4-6` | Recommended — best Socratic reasoning |
+| OpenAI | `gpt-4o-mini` | Fast and cost-effective |
+| Google Gemini | `gemini-1.5-flash` | Good for factual GK queries |
+| Ollama / Custom | `llama3` | Runs on a local server — fully offline option |
+
+Switching providers requires no code change; parents configure it through the Admin → AI Provider screen.
+
+### 2.6 Subject Selection
+Before starting a session the child picks a subject. Curio then focuses exclusively on that topic and gently redirects off-topic questions. Supported subjects:
+
+- **English** — grammar, vocabulary, comprehension, spelling, writing
+- **Mathematics** — arithmetic, fractions, geometry, algebra
+- **Science** — Physics, Chemistry, Biology, EVS, nature
+- **Social Studies** — History, Geography, Civics
+- **General Knowledge** — world facts, animals, space, sports
+- **Statistics** — charts, graphs, averages, probability
+- **Stories** — reading comprehension, storytelling, character analysis
+- **Other** — open-ended sessions with no subject restriction
+
+Parents can enable or disable individual subjects from the admin panel.
+
+### 2.7 Age-Adaptive Responses
+Curio adjusts vocabulary complexity, sentence length, and analogy style based on the configured age group:
+
+| Age Group | Range | Behaviour |
+|---|---|---|
+| Young | 6–8 years | Very simple words, maximum two syllables, heavy encouragement |
+| Middle | 9–11 years | Slightly richer vocabulary, fun analogies |
+| Older | 12–14 years | Grade-appropriate language, slightly longer explanations |
+
+### 2.8 Auto-Quiz After Every Session
+After Curio has replied five times in a session, it offers a short multiple-choice quiz based on what was just discussed. The quiz is dynamically generated by the LLM from the actual conversation, not from a static bank. Children earn one bonus star per correct answer.
+
+### 2.9 Star and Streak Reward System
+- **Stars** — awarded every two Curio replies in a session (capped at 5 per session). Bonus stars from quizzes are added on top.
+- **Streaks** — Curio tracks consecutive days of use. A flame icon on the home screen shows the current streak, motivating daily learning habits.
+- Stars and streaks are displayed prominently on the Home screen to celebrate progress.
+
+### 2.10 "Did You Know?" Fun Facts
+The Home screen shows a rotating fun fact card on every visit, sparking curiosity before a session even begins. Facts cover science, history, animals, space, and more.
+
+### 2.11 Content Safety and Moderation
+Two-layer content filter applied to every message before it reaches the LLM:
+- **Banned word list** — parents enter a comma-separated list of custom words in the admin panel; any match is silently blocked and replaced with a child-friendly redirect.
+- **Built-in pattern filter** — regex patterns block harmful requests (explicit content, self-harm instructions, weapon-making queries). The youngest age group (6–8) has an additional layer covering violence and substance queries.
+
+Curio's output is also sanitized to replace any parent-configured banned words with `***`.
+
+### 2.12 Parental Admin Panel
+A hidden control panel accessible only via a **3-second long-press on the Curio mascot**, protected by a 6-digit PIN. The panel contains:
+
+| Section | Settings |
+|---|---|
+| AI Provider | Provider type, API key, model name, base URL, temperature, max tokens |
+| Safety | Enabled subjects, age group, banned word list |
+| Child Profile | Child's name (used for personalized greetings) |
+| Voice Settings | TTS speed, pitch, language |
+| Usage Timer | Daily screen-time limit in minutes (0 = no limit) |
+| Conversation Log | Last 50 sessions with duration, stars, and subject |
+| Change PIN | Update the 6-digit admin PIN |
+| Factory Reset | Wipes all data and settings |
+
+### 2.13 Daily Usage Timer
+Parents can set a maximum number of minutes per day. When the limit is reached mid-session, Curio gently stops accepting new questions and informs the child their learning time for the day is complete.
+
+### 2.14 Sound Feedback
+Lightweight sound effects (using Android `ToneGenerator`, no extra audio files) play when:
+- A session begins
+- A star is earned
+- A message is blocked by the content filter
+
+### 2.15 Privacy and COPPA Alignment
+- No analytics SDKs, no crash reporters in the child-facing UI
+- No personal data collected from children
+- All conversation history stored locally in Room — never uploaded
+- API keys stored in Android Keystore via `EncryptedSharedPreferences`
+- No advertisements, no external links in the child UI
+
+---
+
+## 3. Architecture
+
+Curio follows **MVVM + Clean Architecture** with a strict layer boundary enforced by package structure.
+
+```
+com.curio.app
+├── ui/                     Presentation layer — Compose screens & ViewModels
+│   ├── kids/               Child-facing screens (Home, SubjectSelection, Chat)
+│   ├── admin/              Admin screens (Dashboard, Provider, Safety, Voice, Usage, Log, PIN)
+│   ├── common/             Shared composables (MascotView, AnimatedOwlFallback)
+│   └── theme/              Material 3 colour, typography, shape tokens
+│
+├── domain/                 Business logic — no Android imports
+│   ├── model/              Pure data models (AppSettings, LlmConfig, AgeGroup, Subject, ChatMode…)
+│   ├── prompt/             System prompt builders (Socratic, Direct, Quiz)
+│   ├── usecase/            AskQuestionUseCase — orchestrates moderation + LLM call
+│   ├── safety/             ContentModerator — input/output filtering
+│   └── didyouknow/         Static fun-fact catalogue
+│
+├── data/                   Data layer — repositories, remote, local
+│   ├── repository/         ChatRepository, SettingsRepository
+│   ├── llm/                LlmProvider interface + four implementations
+│   │   ├── service/        Retrofit API interfaces (Anthropic, OpenAI, Gemini, Ollama)
+│   │   └── dto/            Request / response data classes
+│   └── local/
+│       ├── db/             Room database, DAO, entity (ConversationEntity)
+│       └── prefs/          EncryptedPrefs wrapper
+│
+├── voice/                  SpeechRecognizerWrapper, TtsWrapper
+├── sound/                  SoundManager
+├── util/                   ImageToTextProcessor (ML Kit), NavRoutes, Extensions, CameraFileProvider
+└── di/                     Hilt modules (AppModule, NetworkModule)
+```
+
+### Dependency Rules
+
+```
+ui  →  domain  ←  data
+            ↑
+           di (wires everything)
+```
+
+- `domain` has zero Android or library dependencies — it is pure Kotlin.
+- `data` and `voice` implement domain interfaces; the `ui` layer depends only on domain models and ViewModels.
+- Hilt modules in `di/` bind implementations to interfaces at compile time.
+
+### Key Design Decisions
+
+| Decision | Rationale |
+|---|---|
+| `LlmProvider` interface | Swap AI backends without touching any UI or domain code |
+| `ContentModerator` before LLM call | Prevents the LLM from even seeing harmful input |
+| `EncryptedSharedPreferences` for secrets | API keys never appear in plain text on disk |
+| Socratic prompt as a domain object | Prompt logic is testable without a running LLM |
+| Room for conversation history | Fully local; no sync, no server required |
+| `StateFlow` throughout | Single source of truth; no LiveData |
+
+---
+
+## 4. Implementation Details
+
+### 4.1 Socratic System Prompt Engine
+`SocraticSystemPrompt` builds a layered prompt at runtime:
+
+```
+Base prompt (13 core rules)
+  + Age-group note     (YOUNG / MIDDLE / OLDER vocabulary hint)
+  + Child name hint    (personalised address if name is set)
+  + Subject focus      (strict subject redirection clause)
+  + Subject restriction (disabled subjects clause from ContentModerator)
+```
+
+The quiz uses a separate `QuizSystemPrompt` that instructs the LLM to generate exactly N multiple-choice questions in JSON from the conversation so far.
+
+### 4.2 AskQuestionUseCase Flow
+
+```
+User input
+  → ContentModerator.checkInput()        (banned words + built-in patterns)
+  → Build system prompt                  (Socratic or Direct mode)
+  → LlmProvider.chat()                   (Anthropic / OpenAI / Gemini / Ollama)
+  → ContentModerator.sanitizeOutput()    (strip any banned words from reply)
+  → Return result to ChatViewModel
+  → TtsWrapper.speak()                   (read reply aloud)
+```
+
+### 4.3 Voice Pipeline
+- **Input:** `SpeechRecognizerWrapper` wraps Android's `SpeechRecognizer` and exposes a `StateFlow<State>` with `Listening`, `Result`, `Error`, and `Idle` states. The ViewModel subscribes and forwards recognised text to `sendMessage()`.
+- **Output:** `TtsWrapper` wraps `TextToSpeech` and exposes `isSpeaking: StateFlow<Boolean>`. The Compose UI reflects this state to animate the mascot.
+
+### 4.4 Photo OCR Flow
+```
+Child taps camera icon
+  → CameraFileProvider creates a temp URI
+  → System camera intent captures image
+  → ImageToTextProcessor.process(uri)    (ML Kit, runs on Dispatchers.IO)
+  → Extracted text pre-fills the chat input field
+  → Child confirms and sends to Curio
+```
+
+### 4.5 Quiz Generation Flow
+After five assistant replies in a session, `ChatViewModel` sets `quizState = QuizState.Offering`, which triggers a non-blocking banner in `ChatScreen`. If the child taps "Yes!", `ChatRepository.generateQuiz()` sends the full conversation to the LLM with the `QuizSystemPrompt` and parses the JSON response into a list of `QuizQuestion` objects. `QuizOverlay` then renders them one at a time.
+
+### 4.6 Star Reward Calculation
+
+```
+Assistant replies in session → Stars awarded
+1–2   →  ⭐
+3–4   →  ⭐⭐
+5–6   →  ⭐⭐⭐
+7–8   →  ⭐⭐⭐⭐
+9+    →  ⭐⭐⭐⭐⭐  (capped)
+```
+
+Bonus stars from quizzes are added to the session total. On `ViewModel.onCleared()`, all session stars are persisted to the running total in `EncryptedPrefs`.
+
+### 4.7 Data Persistence
+| Data | Storage | Encryption |
+|---|---|---|
+| API key, PIN, settings | `EncryptedSharedPreferences` | Android Keystore (AES-256) |
+| Conversation sessions | Room (`conversations` table) | None (local only, no PII) |
+| TTS language, speed, pitch | `EncryptedSharedPreferences` | Android Keystore |
+| Stars, streak, child name | `EncryptedSharedPreferences` | Android Keystore |
+
+### 4.8 Tech Stack
+
+| Component | Library / API |
+|---|---|
+| UI | Jetpack Compose + Material 3 |
+| Navigation | Navigation Compose |
+| DI | Dagger Hilt |
+| Async | Kotlin Coroutines + Flow |
+| Database | Room |
+| Encrypted storage | AndroidX Security Crypto |
+| Networking | Retrofit 2 + OkHttp + Kotlinx Serialization |
+| OCR | Google ML Kit (Text Recognition, bundled) |
+| Animations | Lottie Compose |
+| Voice input | Android `SpeechRecognizer` |
+| Voice output | Android `TextToSpeech` |
+| Logging | Timber |
+| Background tasks | WorkManager |
+| Preferences | DataStore |
+| Build | Gradle (Kotlin DSL) + KSP |
+| Min SDK | 24 (Android 7.0) |
+| Target SDK | 34 (Android 14) |
+| Language | Kotlin 2.x, JDK 17 |
+
+---
+
+## 5. User Manual
+
+### For Children
+
+**Starting a session**
+1. Open Curio. You will see the owl mascot and a glowing microphone button.
+2. Tap the **microphone button** and speak your question, or tap the **keyboard icon** to type.
+3. Curio will respond — listen to the answer and follow the hints.
+4. Pick up stars as you go. They appear in the top-right corner.
+
+**Choosing a subject**
+- After tapping the microphone, you will be asked to pick a subject (Math, English, Science, etc.).
+- Choose the subject you are working on, then ask your question.
+
+**Did you know?**
+- Each time you open the app, there is a fun fact card on the home screen. Read it — learning never stops!
+
+**Quiz time**
+- After a long chat, Curio may offer a short quiz on what you just learnt.
+- Tap **Yes, quiz me!** to start. Earn a bonus star for every correct answer.
+
+---
+
+### For Parents
+
+**Accessing the admin panel**
+1. Long-press (hold for 3 seconds) the **Curio owl mascot** on the home screen.
+2. Enter your 6-digit PIN. The default PIN is **`parent123`** — change it on first use.
+
+**Admin panel sections**
+
+| Section | What you can do |
+|---|---|
+| AI Provider | Add your API key, choose a provider and model |
+| Safety | Enable/disable subjects, set the age group, add banned words |
+| Child Profile | Set your child's name for personalised greetings |
+| Voice Settings | Adjust TTS speaking speed, pitch, and language |
+| Usage Timer | Set a daily screen-time limit (in minutes) |
+| Conversation Log | Review recent sessions — subject, duration, and stars earned |
+| Change PIN | Update the admin PIN |
+| Factory Reset | Wipe all data and start fresh |
+
+**Changing the admin PIN**
+1. Admin Panel → Change Admin PIN.
+2. Enter the current PIN, then the new 6-digit PIN twice.
+
+---
+
+## 6. Developer Guide
+
+### Project Structure
+
+All source code lives in `app/src/main/java/com/curio/app/`. See [Section 3](#3-architecture) for the full package tree.
+
+### Adding a New LLM Provider
+
+1. Create a class in `data/llm/` that implements `LlmProvider`:
+   ```kotlin
+   class MyProvider @Inject constructor(...) : LlmProvider {
+       override suspend fun chat(messages, systemPrompt, config): Result<String> { ... }
+   }
+   ```
+2. Add a new value to the `LlmProviderType` enum in `domain/model/LlmConfig.kt`.
+3. Bind the class in `di/AppModule.kt` (add a `@Provides` method).
+4. Add it to the provider-selection dropdown in `ui/admin/ProviderConfigScreen.kt`.
+5. Add a default model name entry in `SettingsRepository.defaultModelFor()`.
+
+### Adding a New Subject
+
+1. Add a new entry to the `Subject` enum in `domain/model/AppSettings.kt`.
+2. Add a `Subject.MY_NEW_SUBJECT` branch in `SocraticSystemPrompt.subjectFocus()`.
+3. The subject automatically appears in `SubjectSelectionScreen` and the admin Safety config.
+
+### Running Tests
+
+```powershell
+# Unit tests
+./gradlew test
+
+# Instrumented tests (requires connected device or emulator)
+./gradlew connectedAndroidTest
+```
+
+### Code Style
+
+The project uses the official Kotlin code style (`kotlin.code.style=official` in `gradle.properties`). Format with **Code → Reformat File** in Android Studio before committing.
+
+### Lottie Animations
+
+Place these JSON files in `app/src/main/res/raw/` to replace the placeholders:
+
+| File | When it plays |
+|---|---|
+| `mascot_idle.json` | Home screen, waiting |
+| `mascot_listening.json` | Microphone is active |
+| `mascot_thinking.json` | Waiting for LLM response |
+| `mascot_speaking.json` | TTS is reading the reply |
+
+A built-in animated SVG fallback (`AnimatedOwlFallback`) is shown automatically if any Lottie file is missing.
+
+---
+
+## 7. Installation
 
 ### Prerequisites
-- Android Studio Hedgehog (2023.1) or newer
-- JDK 17
-- Android device or emulator running API 24+
 
-### Setup Steps
-
-1. **Clone / open the project** in Android Studio.
-2. **Sync Gradle** — all dependencies download automatically.
-3. **No API key needed to build** — the app compiles and runs without one.
-4. **Add your API key** through the Admin Panel (see below).
-
----
-
-## Admin Panel Access
-
-The admin panel is hidden from children:
-
-1. **Long-press the Curio owl mascot** on the Home screen for 3 seconds.
-2. Enter the **default PIN: `parent123`** (change it immediately after first use).
-3. Navigate to **AI Provider** to enter your API key.
-
-### Admin PIN
-- Default: `parent123`
-- Change via Admin → Change Admin PIN
-- PIN must be exactly 6 digits
-
----
-
-## Adding an API Key
-
-1. Open Admin Panel → **AI Provider**
-2. Select your provider (Anthropic recommended)
-3. Paste your API key — it is stored in Android's EncryptedSharedPreferences (never logged or transmitted except to the chosen provider)
-4. Enter the model name (defaults shown below)
-5. Tap **Save Settings**
-
-### Default model names by provider
-
-| Provider | Default Model |
+| Tool | Minimum Version |
 |---|---|
-| Anthropic (Claude) | `claude-sonnet-4-6` |
-| OpenAI | `gpt-4o-mini` |
-| Google Gemini | `gemini-1.5-flash` |
-| Ollama / Custom | `llama3` |
+| Android Studio | Hedgehog (2023.1) or newer |
+| JDK | 17 |
+| Android SDK | API 24 (Android 7.0) |
+| Gradle | 9.x (downloaded automatically via wrapper) |
 
----
+### Build from Source
 
-## Parental Controls
+```powershell
+# 1. Clone the repository
+git clone https://github.com/YOUR_USERNAME/curio.git
+cd curio
 
-| Setting | Location | Notes |
-|---|---|---|
-| Age group | Admin → Safety | Adjusts vocabulary complexity |
-| Daily time limit | Admin → Safety | 0 = no limit |
-| Enabled subjects | Admin → Safety | Toggle per subject |
-| Banned words | Admin → Safety | Comma-separated, case-insensitive |
-| Conversation log | Admin → Log | Last 50 sessions |
-| Factory reset | Admin → Reset | Clears all data |
+# 2. Open in Android Studio and let Gradle sync
+#    (File → Open → select the cloned folder)
 
----
+# 3. Build a debug APK
+./gradlew assembleDebug
 
-## Architecture
-
-```
-MVVM + Clean Architecture
-├── ui/          Compose screens + ViewModels
-├── domain/      Use cases, models, Socratic prompt
-├── data/        Repositories, Room DB, EncryptedPrefs
-│   ├── llm/     Provider implementations (Phase 2)
-│   ├── safety/  Content moderation (Phase 4)
-│   └── local/   Room + EncryptedSharedPreferences
-└── voice/       SpeechRecognizer + TTS (Phase 3)
+# 4. Install on a connected device
+./gradlew installDebug
 ```
 
----
+No API key is required to compile or install. The app builds and runs fully without one — only the AI chat feature will show an error until a key is configured through the admin panel.
 
-## Build Phases
+### Release Build
 
-| Phase | Status | Description |
-|---|---|---|
-| 1 — Foundation | ✅ Complete | Build system, theme, DB, encrypted storage, DI, navigation, stub UI |
-| 2 — LLM Layer | ⏳ Next | Anthropic, OpenAI, Gemini, Ollama providers + ChatRepository |
-| 3 — Voice | ⏳ Pending | SpeechRecognizer + TTS wrappers |
-| 4 — Content Safety | ⏳ Pending | Banned words + LLM moderation |
-| 5 — Kids UI | ⏳ Pending | Full Lottie animations, reward system |
-| 6 — Admin Panel | ⏳ Pending | Full config, PIN change, usage controls |
-| 7 — Polish | ⏳ Pending | Sound effects, usage timer, full test suite |
+```powershell
+# Create a keystore (first time only)
+keytool -genkey -v -keystore curio-release.jks -alias curio -keyalg RSA -keysize 2048 -validity 10000
 
----
+# Build signed release APK
+./gradlew assembleRelease
+```
 
-## Lottie Animations
+Configure signing credentials in a `keystore.properties` file (excluded from git by `.gitignore`):
 
-Place these files in `app/src/main/res/raw/` (replace the placeholders):
-- `mascot_idle.json` — owl resting, blinking
-- `mascot_listening.json` — owl with animated sound waves
-- `mascot_thinking.json` — owl with spinning gears / thought bubble
-- `mascot_speaking.json` — owl with mouth movement / pulses
-
-Recommended sources: LottieFiles.com (search "owl", "robot friend"). License must allow commercial use.
+```properties
+storeFile=../curio-release.jks
+storePassword=YOUR_STORE_PASSWORD
+keyAlias=curio
+keyPassword=YOUR_KEY_PASSWORD
+```
 
 ---
 
-## Privacy
+## 8. Quick Start
 
-- **No analytics SDKs** in the children's UI
-- **No personal data collected** from children (COPPA / India DPDP aware)
-- API keys stored in Android Keystore via EncryptedSharedPreferences
-- Conversation history stored locally only — never uploaded
-- No ads, no external links in the kid-facing UI
+### Step 1 — Clone and open
+```powershell
+git clone https://github.com/YOUR_USERNAME/curio.git
+```
+Open the folder in Android Studio and wait for Gradle sync to complete.
+
+### Step 2 — Run the app
+Select a device or emulator (API 24+) and press **Run**. The app launches without any API key.
+
+### Step 3 — Add your API key
+1. On the home screen, **long-press the owl mascot** for 3 seconds.
+2. Enter the default PIN: **`parent123`**.
+3. Tap **AI Provider**.
+4. Select **Anthropic (Claude)**, paste your API key, and tap **Save Settings**.
+
+### Step 4 — Set up the child profile
+In the admin panel:
+- Go to **Child Profile** → enter the child's name.
+- Go to **Safety** → select the correct age group.
+- Optionally set a **daily time limit** in Usage Timer.
+
+### Step 5 — Start learning
+Close the admin panel, tap the microphone, pick a subject, and ask a question. Curio guides the rest.
 
 ---
 
-## Contributing
+## 9. Contact
 
-This project is structured for phase-by-phase extension. Each phase has a clear boundary:
-- Add new providers in `data/llm/` (implement `LlmProvider`)
-- Add new screens in `ui/` with a matching ViewModel
-- Extend `AppSettings` and `SettingsRepository` for new admin controls
+**Developer:** Tanmay Mondal
+**Email:** [t.mondal25@gmail.com](mailto:t.mondal25@gmail.com)
+
+For bug reports or feature requests, please open an issue on the GitHub repository.
+
+---
+
+*Curio is built with a belief that the best learning happens when children discover answers themselves.*
